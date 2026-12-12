@@ -1,0 +1,51 @@
+name: Publish Android Debug APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - apk-distribution/app-debug.apk
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-apk:
+    name: Validate and Publish Debug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate prebuilt APK and SHA-256 checksum
+        run: |
+          if [ ! -f apk-distribution/app-debug.apk ]; then
+            echo "Error: apk-distribution/app-debug.apk does not exist." >&2
+            exit 1
+          fi
+          if [ ! -s apk-distribution/app-debug.apk ]; then
+            echo "Error: apk-distribution/app-debug.apk is empty." >&2
+            exit 1
+          fi
+          if [ ! -f apk-distribution/app-debug.apk.sha256 ]; then
+            echo "Error: apk-distribution/app-debug.apk.sha256 does not exist." >&2
+            exit 1
+          fi
+          (cd apk-distribution && sha256sum -c app-debug.apk.sha256)
+          unzip -tq apk-distribution/app-debug.apk
+
+      - name: Create GitHub Release with app-debug.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="debug-apk-build-${{ github.run_number }}-${{ github.run_attempt }}"
+          CHECKSUM=$(awk '{print $1}' apk-distribution/app-debug.apk.sha256)
+          gh release create "$TAG" \
+            "apk-distribution/app-debug.apk#app-debug.apk" \
+            --title "OddsPulse Debug APK (${TAG})" \
+            --notes "Prebuilt Android debug APK compiled in Google AI Studio. SHA-256: \`${CHECKSUM}\`" \
+            --latest

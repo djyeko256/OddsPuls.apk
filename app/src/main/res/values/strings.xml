@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">OddsPulse</string>
+    <string name="sample_mode_banner_title">Sample AI Mode Active</string>
+    <string name="sample_mode_banner_body">Live Gemini AI predictions require Firebase AI Logic. Showing curated sample daily picks.</string>
+    <string name="disclaimer_text">AI-assisted sports analytics for informational and entertainment use only. No outcome is guaranteed. Play responsibly.</string>
+    <string name="tab_daily">Daily AI</string>
+    <string name="tab_history">Tracker</string>
+    <string name="tab_calculator">Odds Lab</string>
+    <string name="generate_slip">Refresh AI Slip</string>
+    <string name="save_slip">Save to Tracker</string>
+    <string name="saved_slip">Saved in Tracker</string>
+    <string name="copy_slip">Copy Slip</string>
+    <string name="copied_snackbar">Bet slip copied to clipboard</string>
+    <string name="saved_snackbar">Slip saved to Tracker</string>
+</resources>

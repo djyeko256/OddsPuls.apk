@@ -1,0 +1,6 @@
+{
+  "name": "OddsPulse",
+  "description": "Daily AI sports betting tips and accumulator slips targeting 5x and 10x combined odds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
